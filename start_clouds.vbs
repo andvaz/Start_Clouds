@@ -1,7 +1,15 @@
 '*************************************************
 '* File:      Start Clouds.vbs                   *
-'* Author:    A. Vazanov                         *
-'* Скрипт для подключения облачных хранилищ      *
+'* Project:   Start Clouds                       *
+'* Author:    Andrey Vazanov                     *
+'* License:   MIT (see LICENSE)                  *
+'* Notice:    For personal use only.             *
+'*            Provided "AS IS", see DISCLAIMER.md*
+'*                                               *
+'* РЎРєСЂРёРїС‚ РґР»СЏ РїРѕРґРєР»СЋС‡РµРЅРёСЏ РѕР±Р»Р°С‡РЅС‹С… С…СЂР°РЅРёР»РёС‰:     *
+'*   - РЇРЅРґРµРєСЃ Р”РёСЃРє                               *
+'*   - Google Drive (Drive File Stream)          *
+'*   - Microsoft OneDrive                        *
 '*************************************************
 
 Option Explicit
@@ -22,7 +30,7 @@ googleOk   = False
 onedriveOk = False
 reportMsg  = ""
 
-' --- 1. Яндекс Диск (автопоиск актуальной версии и скрытый запуск) ---
+' --- 1. РЇРЅРґРµРєСЃ Р”РёСЃРє (Р°РІС‚РѕРїРѕРёСЃРє Р°РєС‚СѓР°Р»СЊРЅРѕР№ РІРµСЂСЃРёРё Рё СЃРєСЂС‹С‚С‹Р№ Р·Р°РїСѓСЃРє) ---
 yandexBaseDir = "E:\Users\rkod-ob-zav\AppData\Roaming\Yandex\YandexDisk2"
 yandexExe = ""
 
@@ -49,7 +57,7 @@ ElseIf yandexExe <> "" Then
     If IsProcessRunning("YandexDisk2.exe") Then yandexOk = True
 End If
 
-' --- 2. Google Диск (автопоиск версии, запуск с проверкой результата) ---
+' --- 2. Google Р”РёСЃРє (Р°РІС‚РѕРїРѕРёСЃРє РІРµСЂСЃРёРё, Р·Р°РїСѓСЃРє СЃ РїСЂРѕРІРµСЂРєРѕР№ СЂРµР·СѓР»СЊС‚Р°С‚Р°) ---
 googleBaseDir = "C:\Program Files\Google\Drive File Stream"
 googleExe = ""
 
@@ -74,13 +82,13 @@ End If
 If IsProcessRunning("GoogleDriveFS.exe") Then
     googleOk = True
 ElseIf googleExe <> "" Then
-    ' Первая попытка — с --startup_mode (как было раньше)
+    ' РџРµСЂРІР°СЏ РїРѕРїС‹С‚РєР° вЂ” СЃ --startup_mode (РєР°Рє Р±С‹Р»Рѕ СЂР°РЅСЊС€Рµ)
     On Error Resume Next
     WshShell.Run """" & googleExe & """ --startup_mode", 0, False
     On Error GoTo 0
     WScript.Sleep 5000
 
-    ' Если не запустился — пробуем без флага (новые версии 134.x)
+    ' Р•СЃР»Рё РЅРµ Р·Р°РїСѓСЃС‚РёР»СЃСЏ вЂ” РїСЂРѕР±СѓРµРј Р±РµР· С„Р»Р°РіР° (РЅРѕРІС‹Рµ РІРµСЂСЃРёРё 134.x)
     If Not IsProcessRunning("GoogleDriveFS.exe") Then
         On Error Resume Next
         WshShell.Run """" & googleExe & """", 0, False
@@ -108,35 +116,35 @@ ElseIf fso.FileExists(onedrivePath) Then
     If IsProcessRunning("OneDrive.exe") Then onedriveOk = True
 End If
 
-' --- Итоговое сообщение (только фактический статус) ---
+' --- РС‚РѕРіРѕРІРѕРµ СЃРѕРѕР±С‰РµРЅРёРµ (С‚РѕР»СЊРєРѕ С„Р°РєС‚РёС‡РµСЃРєРёР№ СЃС‚Р°С‚СѓСЃ) ---
 If yandexOk Then
-    reportMsg = reportMsg & "YandexDisk подключено" & vbCrLf
+    reportMsg = reportMsg & "YandexDisk РїРѕРґРєР»СЋС‡РµРЅРѕ" & vbCrLf
 Else
-    reportMsg = reportMsg & "YandexDisk не подключено" & vbCrLf
+    reportMsg = reportMsg & "YandexDisk РЅРµ РїРѕРґРєР»СЋС‡РµРЅРѕ" & vbCrLf
 End If
 
 If googleOk Then
-    reportMsg = reportMsg & "GoogleDrive подключено" & vbCrLf
+    reportMsg = reportMsg & "GoogleDrive РїРѕРґРєР»СЋС‡РµРЅРѕ" & vbCrLf
 Else
-    reportMsg = reportMsg & "GoogleDrive не подключено" & vbCrLf
+    reportMsg = reportMsg & "GoogleDrive РЅРµ РїРѕРґРєР»СЋС‡РµРЅРѕ" & vbCrLf
 End If
 
 If onedriveOk Then
-    reportMsg = reportMsg & "OneDrive подключено" & vbCrLf
+    reportMsg = reportMsg & "OneDrive РїРѕРґРєР»СЋС‡РµРЅРѕ" & vbCrLf
 Else
-    reportMsg = reportMsg & "OneDrive не подключено" & vbCrLf
+    reportMsg = reportMsg & "OneDrive РЅРµ РїРѕРґРєР»СЋС‡РµРЅРѕ" & vbCrLf
 End If
 
 If yandexOk And googleOk And onedriveOk Then
-    MsgBox reportMsg, vbInformation, "Результат подключения хранилищ"
+    MsgBox reportMsg, vbInformation, "Р РµР·СѓР»СЊС‚Р°С‚ РїРѕРґРєР»СЋС‡РµРЅРёСЏ С…СЂР°РЅРёР»РёС‰"
 Else
-    MsgBox reportMsg, vbExclamation, "Результат подключения хранилищ"
+    MsgBox reportMsg, vbExclamation, "Р РµР·СѓР»СЊС‚Р°С‚ РїРѕРґРєР»СЋС‡РµРЅРёСЏ С…СЂР°РЅРёР»РёС‰"
 End If
 
 Set fso = Nothing
 Set WshShell = Nothing
 
-' --- Проверка, запущен ли процесс (через WMI) ---
+' --- РџСЂРѕРІРµСЂРєР°, Р·Р°РїСѓС‰РµРЅ Р»Рё РїСЂРѕС†РµСЃСЃ (С‡РµСЂРµР· WMI) ---
 Function IsProcessRunning(procName)
     Dim wmi, colProc
     IsProcessRunning = False
@@ -148,4 +156,5 @@ Function IsProcessRunning(procName)
     End If
     On Error GoTo 0
 End Function
+
 '**************** End *************************

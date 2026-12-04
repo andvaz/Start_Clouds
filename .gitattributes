@@ -1,0 +1,7 @@
+# Хранить .vbs в UTF-8, но выкладывать в рабочую папку как Windows-1251,
+# чтобы WSH корректно отображал русский текст.
+*.vbs text working-tree-encoding=cp1251 eol=crlf
+
+# Бинарные ассеты (если появятся)
+*.exe binary
+*.ico binary

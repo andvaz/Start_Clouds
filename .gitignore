@@ -1,0 +1,31 @@
+# ---------- Windows ----------
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+*.lnk
+
+# ---------- VBScript / WSH ----------
+*.vbs.bak
+*.vbe
+*.wsf.bak
+
+# ---------- Логи и временные файлы ----------
+*.log
+~$*
+~*.tmp
+*.tmp
+*.temp
+*.bak
+
+# ---------- IDE / редакторы ----------
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# ---------- Личные настройки скрипта ----------
+# Если локально меняете пути в Start Clouds.vbs,
+# держите копию вне репозитория
+Start Clouds.local.vbs

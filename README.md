@@ -1,7 +1,12 @@
 # Start Clouds
 
+![Platform](https://img.shields.io/badge/platform-Windows-0078D6?style=flat-square&logo=windows)
+![Language](https://img.shields.io/badge/language-VBScript-blueviolet?style=flat-square)
+![License](https://img.shields.io/badge/license-MIT-green?style=flat-square)
+
 Скрипт для автоматического подключения (запуска в фоне) облачных хранилищ
-**Яндекс Диск**, **Google Drive** и **Microsoft OneDrive** на рабочих станциях под Windows.
+**Яндекс Диск**, **Google Drive**, **Microsoft OneDrive** и **Dropbox**
+на рабочих станциях под Windows.
 
 Автор: **Andrey Vazanov**
 
@@ -21,15 +26,26 @@
 
 ---
 
-## Возможности
+## ✨ Возможности
 
-- 🔍 Автопоиск актуальной версии клиента в папке с обновлениями
-  (`YandexDisk2\<version>\`, `Drive File Stream\<version>\`).
-- 🚀 Запуск клиентов **скрыто / в трее** без всплывающих окон.
+- 🔍 **Автопоиск актуальной версии** клиента в папке с обновлениями
+  (`%APPDATA%\Yandex\YandexDisk2\<version>\`, `Drive File Stream\<version>\`).
+- 👤 **Независимость от имени пользователя и буквы диска** — используются
+  системные переменные `%APPDATA%` и `%LOCALAPPDATA%`.
+- 🚀 **Скрытый запуск в трее** без всплывающих окон и консоли (`--hidden`, `--startup_mode`, `/background`).
+- 📦 **Поддержка Dropbox** — проверка `Program Files (x86)` и `Program Files`,
+  запуск со сменой рабочей директории (чтобы рядом со скриптом не создавался `debug.log`).
+  Если Dropbox не установлен, скрипт не считает это ошибкой.
 - ✅ **Проверка фактического запуска** через WMI (`Win32_Process`) —
   защита от ложного «успеха», когда процесс стартовал и сразу завершился.
 - 🔁 **Фолбэк для Google Drive**: если запуск с `--startup_mode` не удался
   (актуально для клиентов версии 134.x), скрипт пробует запуск без флага.
-- 🧾 Итоговый диалог с фактическим статусом каждого хранилища.
+- 🧾 **Итоговый диалог** с фактическим статусом каждого хранилища.
 
 Пример итогового сообщения:
+
+```text
+YandexDisk подключено
+GoogleDrive подключено
+OneDrive подключено
+Dropbox не установлен
